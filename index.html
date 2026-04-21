@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Exploration des commandes PowerShell liées au réseau</title>
+<link href="assets/style.css" rel="stylesheet"/>
+<link href="assets/print.css" media="print" rel="stylesheet"/>
+</head>
+<body class="theme-powershell" id="top">
+<a aria-label="Retour en haut" class="back-to-top" href="#top">↑</a>
+<header class="topbar">
+<div class="topbar-inner">
+<section aria-label="Informations principales de la leçon" class="page-identity-strip page-identity-strip-topbar">
+<article class="identity-card identity-card-person">
+<div class="identity-media">
+<img alt="Anis Ghaieb" src="img-fixes/anis.png"/>
+</div>
+<div class="identity-copy">
+<strong>Anis Ghaieb</strong>
+<span>baniss2002@gmail.com</span>
+</div>
+</article>
+<article class="identity-card identity-card-course">
+<div class="identity-copy">
+<strong>Automatisation et scripts</strong>
+</div>
+</article>
+<article class="identity-card identity-card-college">
+<div class="identity-media identity-media-logo">
+<img alt="Collège Universel" src="img-fixes/college.png"/>
+</div>
+<div class="identity-copy">
+<strong>Collège Universel</strong>
+<span>Campus Montréal</span>
+</div>
+</article>
+</section>
+</div>
+</header>
+<main class="document document-powershell">
+<header class="document-header document-header-hybrid">
+<section aria-label="Présentation de la leçon" class="hero-wrap hero-wrap-powershell hero-wrap-overlay">
+<div class="hero-image-box hero-image-box-overlay hero-image-box-triple">
+<div aria-label="Visuel principal de la leçon" class="hero-split-banner">
+<figure class="hero-split-item hero-split-side hero-split-left">
+<img alt="Icônes technologiques complémentaires à gauche" src="img-fixes/icones2.png"/>
+</figure>
+<figure class="hero-split-item hero-split-center">
+<img alt="Bannière centrale de la leçon sur Exploration des commandes PowerShell liées au réseau" id="heroImage" src="img-fixes/bann-milieu.png"/>
+</figure>
+<figure class="hero-split-item hero-split-side hero-split-right">
+<img alt="Icônes technologiques complémentaires à droite" src="img-fixes/icones1.png"/>
+</figure>
+</div>
+</div>
+<section class="hero-title-panel">
+<h1 class="lesson-title-hybrid hero-title-overlay">Exploration des commandes PowerShell liées au réseau</h1>
+</section>
+<section class="lesson-intro-box lesson-intro-box-fullwidth">
+<p class="lesson-subtitle-hybrid">Cette leçon montre comment PowerShell peut aider à observer, comprendre et diagnostiquer la configuration réseau d’un ordinateur. L’objectif n’est pas seulement de mémoriser des commandes, mais de comprendre à quoi elles servent, dans quel contexte on les utilise et comment interpréter correctement ce qu’elles affichent.</p>
+</section>
+</section>
+<section aria-label="Vue d’ensemble de la leçon" class="document-overview" id="sommaire">
+<div class="overview-panel">
+<h2 class="overview-title">Table des matières</h2>
+<nav aria-label="Table des matières de la leçon" class="toc-nav">
+<ul class="toc-list"><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-1">Comprendre le rôle d’une carte réseau</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-2">Adresse IP, masque et passerelle</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-3">DNS, serveurs DNS et suffixe de connexion</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-4">Résolution DNS, connectivité et ports</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-5">Active Directory et logique de filtrage PowerShell</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-6">Afficher les interfaces réseau actives</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-7">Renommer une interface réseau</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-8">Afficher et modifier les serveurs DNS</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-9">Tester la résolution DNS</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-10">Tester la connectivité réseau</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-11">Vérifier les ports en écoute</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-12">Conseils pratiques pour les manipulations</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#partie-13">À retenir, questions et bilan</a></li><li class="toc-item toc-level-1"><a class="toc-link" href="#qcm-final">QCM final de validation</a></li></ul>
+</nav>
+</div>
+<div class="overview-panel">
+<h2 class="overview-title">Objectifs de la leçon</h2>
+<ul class="goal-list"><li>Comprendre les notions de base du réseau utiles en PowerShell.</li><li>Reconnaître les principales informations d’une carte réseau.</li><li>Afficher les interfaces réseau de l’ordinateur et filtrer celles qui sont actives.</li><li>Afficher ou modifier les serveurs DNS d’une interface.</li><li>Tester la résolution DNS et la connectivité réseau.</li><li>Observer les ports en écoute et faire le lien avec les services réseau.</li><li>Interpréter le rôle des principales commandes dans un contexte réel d’administration.</li><li>Adopter une méthode prudente : lire, analyser, puis modifier.</li></ul>
+</div>
+</section>
+</header>
+<section class="part" id="partie-1">
+<div class="part-header"><h2 class="part-title">Comprendre le rôle d’une carte réseau</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi commencer par la carte réseau ?</h3>
+<div class="section-body">
+<p>Une carte réseau, aussi appelée <strong>adaptateur réseau</strong>, est le composant qui permet à l’ordinateur de communiquer avec d’autres appareils. Sans interface active, la machine ne peut ni échanger sur le réseau local ni accéder à Internet.</p>
+<p>Un même ordinateur peut posséder plusieurs interfaces :</p>
+<ul>
+<li>une carte Ethernet ;</li>
+<li>une carte Wi‑Fi ;</li>
+<li>une interface virtuelle créée par un logiciel ;</li>
+<li>une interface liée à une machine virtuelle ou à un VPN.</li>
+</ul>
+<p>Avant toute manipulation, il faut donc vérifier quelles interfaces existent réellement, comment elles s’appellent et si elles sont actives.</p>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à repérer les interfaces réseau avant toute lecture ou modification de configuration." data-help-title="Commande d’observation des interfaces">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Observation des interfaces réseau</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne demande à PowerShell la liste des cartes réseau détectées sur la machine." data-help-title="Afficher les interfaces réseau"><span class="line-no">1</span><span class="line-text">Get-NetAdapter</span></div>
+</div>
+</div>
+</section></section>
+<div class="resultblock">
+<div class="pcframe">
+<div class="pcinner">
+<pre class="resultpre" data-help-role="Ce bloc montre le type d’informations que l’on peut observer après l’exécution correcte de la commande." data-help-title="Exemple de résultat attendu">Name        InterfaceDescription                 ifIndex  Status
+----        --------------------                 -------  ------
+Ethernet0   Intel(R) Ethernet Connection              12  Up
+Wi-Fi       Intel(R) Wi-Fi 6 AX                       16  Disconnected
+vEthernet   Hyper-V Virtual Ethernet Adapter          24  Up</pre>
+</div>
+</div>
+</div>
+<div class="callout spaced-block lesson-callout"><strong>Remarque importante :</strong> dans les scripts, le nom exact de l’interface compte beaucoup. Une simple erreur dans le nom peut faire échouer une commande.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-2">
+<div class="part-header"><h2 class="part-title">Adresse IP, masque et passerelle</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Les trois premiers éléments à vérifier</h3>
+<div class="section-body">
+<p>L’adresse IP identifie la machine sur le réseau. Le masque de sous-réseau permet de distinguer la partie réseau de la partie machine. La passerelle par défaut correspond en général à l’adresse du routeur utilisé pour sortir du réseau local.</p>
+<p>Par exemple, l’adresse <strong>192.168.14.51/24</strong> appartient au réseau <strong>192.168.14.0</strong>. Avec un masque <strong>255.255.255.0</strong>, les machines du même réseau partagent les trois premiers octets.</p>
+<ul>
+<li>192.168.14.10</li>
+<li>192.168.14.25</li>
+<li>192.168.14.100</li>
+</ul>
+<p>Quand une machine ne communique pas correctement, on vérifie presque toujours ce trio : <strong>adresse IP</strong>, <strong>masque</strong>, <strong>passerelle</strong>.</p>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à examiner la configuration réseau d’une interface avant de poser un diagnostic." data-help-title="Lecture de la configuration IP">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Lecture complète de la configuration IP</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne affiche l’adresse IP, la passerelle, le DNS et d’autres informations utiles pour le diagnostic." data-help-title="Afficher la configuration IP"><span class="line-no">1</span><span class="line-text">Get-NetIPConfiguration</span></div>
+</div>
+</div>
+</section></section>
+<div class="resultblock">
+<div class="pcframe">
+<div class="pcinner">
+<pre class="resultpre" data-help-role="Ce bloc montre le type d’informations que l’on peut observer après l’exécution correcte de la commande." data-help-title="Exemple de résultat attendu">InterfaceAlias       : Ethernet0
+IPv4Address          : 192.168.14.51
+IPv4DefaultGateway   : 192.168.14.2
+DNSServer            : 1.1.1.1, 8.8.8.8</pre>
+</div>
+</div>
+</div>
+<div class="callout spaced-block warning-callout"><strong>Erreur fréquente :</strong> croire qu’avoir une adresse IP suffit. Une adresse correcte avec un masque ou une passerelle erronés peut empêcher une communication normale.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-3">
+<div class="part-header"><h2 class="part-title">DNS, serveurs DNS et suffixe de connexion</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Pourquoi le DNS est-il essentiel ?</h3>
+<div class="section-body">
+<p>Le <strong>DNS</strong> transforme un nom facile à lire, comme <strong>google.com</strong>, en adresse IP. Une machine peut parfois joindre une adresse IP, mais échouer lorsqu’on utilise un nom de domaine : dans ce cas, il faut soupçonner un problème DNS.</p>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc permet d’identifier les serveurs DNS actuellement utilisés par les interfaces réseau." data-help-title="Lecture des serveurs DNS">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Lecture des serveurs DNS</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne montre quels serveurs DNS sont associés aux interfaces réseau de la machine." data-help-title="Afficher les serveurs DNS configurés"><span class="line-no">1</span><span class="line-text">Get-DnsClientServerAddress</span></div>
+</div>
+</div>
+</section></section>
+<div class="resultblock">
+<div class="pcframe">
+<div class="pcinner">
+<pre class="resultpre" data-help-role="Ce bloc montre le type d’informations que l’on peut observer après l’exécution correcte de la commande." data-help-title="Exemple de résultat attendu">InterfaceAlias   AddressFamily  ServerAddresses
+--------------   -------------  ---------------------------
+Ethernet0        IPv4           {{1.1.1.1, 8.8.8.8}}
+Wi-Fi            IPv4           {{192.168.14.2}}</pre>
+</div>
+</div>
+</div>
+<p>Dans un environnement d’entreprise, on peut aussi définir un <strong>suffixe DNS spécifique à la connexion</strong>. Cela permet au système de compléter plus facilement certains noms internes.</p>
+<div class="duo-grid">
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc montre comment modifier les serveurs DNS d’une interface précise en PowerShell." data-help-title="Configuration des serveurs DNS">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Modification prudente des serveurs DNS</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne attribue deux nouveaux serveurs DNS à l’interface nommée LAN." data-help-title="Modifier les serveurs DNS"><span class="line-no">1</span><span class="line-text">Set-DnsClientServerAddress -InterfaceAlias "LAN" -ServerAddresses ("1.1.1.1","8.8.8.8")</span></div>
+</div>
+</div>
+</section></section>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à associer un suffixe DNS spécifique à une interface donnée." data-help-title="Configuration du suffixe DNS">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Ajout d’un suffixe DNS</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne associe un suffixe DNS à l’interface pour faciliter la résolution de noms internes." data-help-title="Définir un suffixe DNS"><span class="line-no">1</span><span class="line-text">Set-DnsClient -InterfaceAlias "LAN" -ConnectionSpecificSuffix "it-connect.local"</span></div>
+</div>
+</div>
+</section></section>
+</div>
+<div class="callout spaced-block final-callout"><strong>Réflexe professionnel :</strong> avant de modifier un DNS, vérifier le nom exact de l’interface et noter la configuration actuelle.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-4">
+<div class="part-header"><h2 class="part-title">Résolution DNS, connectivité et ports</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Lire correctement ce que le réseau répond</h3>
+<div class="section-body">
+<p>Lorsque l’on interroge le DNS, on peut demander différents types d’enregistrements :</p>
+<ul>
+<li><strong>A</strong> : associe un nom à une adresse IPv4 ;</li>
+<li><strong>AAAA</strong> : associe un nom à une adresse IPv6 ;</li>
+<li><strong>MX</strong> : indique les serveurs de messagerie.</li>
+</ul>
+<div class="duo-grid">
+<section class="syntax-card">
+<h4>Commandes DNS à retenir</h4>
+<pre data-help-role="Ce bloc regroupe deux commandes utiles pour interroger le DNS et vérifier la résolution d’un nom ou d’un domaine." data-help-title="Commandes DNS">Resolve-DnsName it-connect.fr -Type A
+Resolve-DnsName it-connect.tech -Type MX</pre>
+</section>
+<section class="syntax-card">
+<h4>Commandes de test réseau à retenir</h4>
+<pre data-help-role="Ce bloc regroupe des commandes PowerShell utiles pour tester la connectivité ou observer les ports en écoute." data-help-title="Commandes de test réseau">Test-Connection 1.1.1.1
+Test-NetConnection -ComputerName google.fr -Port 443
+Get-NetTCPConnection -State Listen</pre>
+</section>
+</div>
+<p>Sur le plan pédagogique, il faut distinguer trois idées :</p>
+<ul>
+<li>un <strong>problème de connectivité</strong> ;</li>
+<li>un <strong>problème de résolution DNS</strong> ;</li>
+<li>un <strong>problème de service précis</strong>, par exemple un port qui ne répond pas.</li>
+</ul>
+<p>Cette distinction prépare les futurs diagnostics liés à l’administration distante, notamment le bureau à distance (<strong>RDP</strong>), qui utilise généralement le port <strong>3389</strong>.</p>
+<div class="callout spaced-block lesson-callout"><strong>Idée clé :</strong> une machine peut répondre à un test simple et pourtant ne pas offrir le service attendu sur le bon port.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-5">
+<div class="part-header"><h2 class="part-title">Active Directory et logique de filtrage PowerShell</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Du local vers un environnement plus large</h3>
+<div class="section-body">
+<p><strong>Active Directory</strong> permet de gérer de manière centralisée des utilisateurs, des ordinateurs, des groupes et certaines ressources réseau. Cette notion montre que PowerShell ne sert pas seulement à agir sur la machine locale.</p>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc illustre une commande PowerShell utilisée dans un environnement de domaine Active Directory." data-help-title="Commande Active Directory">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Lecture d’objets Active Directory</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne demande la liste des objets ordinateurs présents dans Active Directory." data-help-title="Afficher les ordinateurs connus dans Active Directory"><span class="line-no">1</span><span class="line-text">Get-ADComputer -Filter *</span></div>
+</div>
+</div>
+</section></section>
+<p>Une autre force majeure de PowerShell est sa capacité à <strong>filtrer</strong> les résultats au lieu de tout lire manuellement.</p>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc montre comment le pipeline et Where-Object permettent de garder seulement les objets utiles." data-help-title="Filtrage avec le pipeline PowerShell">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Filtrage des interfaces actives</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne récupère les interfaces réseau puis garde uniquement celles dont l’état est Up." data-help-title="Conserver seulement les cartes actives"><span class="line-no">1</span><span class="line-text">Get-NetAdapter | Where-Object { $_.Status -eq "Up" }</span></div>
+</div>
+</div>
+</section></section>
+<ul>
+<li><strong>Get-NetAdapter</strong> récupère les interfaces réseau ;</li>
+<li>le symbole <strong>|</strong> transmet le résultat à la commande suivante ;</li>
+<li><strong>Where-Object</strong> sert à filtrer ;</li>
+<li><strong>$_</strong> représente l’objet en cours de traitement ;</li>
+<li><strong>Status -eq "Up"</strong> signifie : ne garder que les interfaces actives.</li>
+</ul>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-6">
+<div class="part-header"><h2 class="part-title">Afficher les interfaces réseau actives</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Commande : Get-NetAdapter + Where-Object</h3>
+<div class="section-body">
+<p>L’objectif est d’afficher uniquement les interfaces réseau actuellement actives. C’est souvent la première étape avant une lecture de configuration, un changement DNS ou un script qui doit viser la bonne carte réseau.</p>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à repérer rapidement les interfaces réseau en service avant toute autre action." data-help-title="Affichage des interfaces actives">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Repérer les interfaces réellement en service</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne garde seulement les interfaces dont l’état est Up pour éviter de travailler sur une mauvaise carte." data-help-title="Filtrer les cartes actives"><span class="line-no">1</span><span class="line-text">Get-NetAdapter | Where-Object { $_.Status -eq "Up" }</span></div>
+</div>
+</div>
+</section></section>
+<div class="resultblock">
+<div class="pcframe">
+<div class="pcinner">
+<pre class="resultpre" data-help-role="Ce bloc montre le type d’informations que l’on peut observer après l’exécution correcte de la commande." data-help-title="Exemple de résultat attendu">Name        Status  LinkSpeed
+----        ------  ---------
+Ethernet0   Up      1 Gbps
+vEthernet   Up      10 Gbps</pre>
+</div>
+</div>
+</div>
+<p><strong>Contexte réel :</strong> un administrateur veut changer la configuration DNS, mais il ne veut pas se tromper d’interface. Il commence donc par afficher uniquement les cartes actives.</p>
+<div class="callout spaced-block warning-callout"><strong>Erreur fréquente :</strong> agir directement sur une interface supposée correcte sans vérifier qu’elle est réellement active.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-7">
+<div class="part-header"><h2 class="part-title">Renommer une interface réseau</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Commande : Rename-NetAdapter</h3>
+<div class="section-body">
+<p>Renommer une interface permet de remplacer un nom technique par un nom plus parlant. Dans un script, des noms explicites comme <strong>LAN</strong>, <strong>WiFi</strong>, <strong>Serveur</strong> ou <strong>Sauvegarde</strong> réduisent fortement le risque d’erreur.</p>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc montre comment donner un nom plus clair à une interface réseau pour mieux la cibler dans un script." data-help-title="Renommage d’interface">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Renommage d’une interface</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne remplace le nom Ethernet0 par LAN afin de mieux identifier l’interface dans les commandes suivantes." data-help-title="Attribuer un nom plus significatif"><span class="line-no">1</span><span class="line-text">Rename-NetAdapter -Name "Ethernet0" -NewName "LAN"</span></div>
+</div>
+</div>
+</section></section>
+<p><strong>Contexte réel :</strong> si une machine possède une carte pour Internet et une autre pour un réseau interne, un renommage clair aide énormément lors des manipulations futures.</p>
+<div class="callout spaced-block lesson-callout"><strong>Conseil pratique :</strong> après un renommage, réutilisez toujours le nouveau nom dans les commandes suivantes.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-8">
+<div class="part-header"><h2 class="part-title">Afficher et modifier les serveurs DNS</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Observer puis configurer</h3>
+<div class="section-body">
+<p>Cette étape rappelle une règle essentielle en administration : on commence par observer, puis on modifie seulement si l’analyse le justifie.</p>
+<div class="duo-grid">
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à examiner la configuration DNS avant toute modification." data-help-title="Lecture du DNS actuel">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Vérifier le DNS actuel</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne affiche les serveurs DNS configurés sur les interfaces afin de vérifier la situation actuelle." data-help-title="Lire les serveurs DNS"><span class="line-no">1</span><span class="line-text">Get-DnsClientServerAddress</span></div>
+</div>
+</div>
+</section></section>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc montre comment affecter de nouveaux serveurs DNS à une interface précise." data-help-title="Modification des serveurs DNS">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Modifier les DNS de l’interface LAN</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne remplace les serveurs DNS actuels de l’interface LAN par deux nouvelles adresses." data-help-title="Changer les serveurs DNS"><span class="line-no">1</span><span class="line-text">Set-DnsClientServerAddress -InterfaceAlias "LAN" -ServerAddresses ("1.1.1.1","8.8.8.8")</span></div>
+</div>
+</div>
+</section></section>
+</div>
+<ul>
+<li><strong>-InterfaceAlias</strong> désigne l’interface concernée ;</li>
+<li><strong>-ServerAddresses</strong> précise la liste des serveurs DNS à utiliser ;</li>
+<li>la commande doit être exécutée avec prudence, car elle change le comportement réseau de la machine.</li>
+</ul>
+<div class="callout spaced-block final-callout"><strong>Bon réflexe :</strong> avant toute modification, noter la configuration actuelle pour pouvoir revenir en arrière si nécessaire.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-9">
+<div class="part-header"><h2 class="part-title">Tester la résolution DNS</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Commande : Resolve-DnsName</h3>
+<div class="section-body">
+<p>La commande <strong>Resolve-DnsName</strong> permet de demander précisément ce que répond le DNS pour un nom donné. Elle aide à mieux distinguer un problème de résolution d’un simple problème de connectivité.</p>
+<div class="duo-grid">
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à vérifier si un nom de domaine se résout correctement en IPv4." data-help-title="Résolution DNS de type A">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Vérifier un enregistrement A</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne interroge le DNS pour connaître l’adresse IPv4 associée au nom fourni." data-help-title="Demander une adresse IPv4"><span class="line-no">1</span><span class="line-text">Resolve-DnsName it-connect.fr -Type A</span></div>
+</div>
+</div>
+</section></section>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à vérifier quels serveurs gèrent le courrier d’un domaine." data-help-title="Résolution DNS de type MX">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Vérifier un enregistrement MX</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne interroge le DNS pour identifier les serveurs de messagerie associés au domaine." data-help-title="Demander le serveur de messagerie"><span class="line-no">1</span><span class="line-text">Resolve-DnsName it-connect.tech -Type MX</span></div>
+</div>
+</div>
+</section></section>
+</div>
+<div class="resultblock">
+<div class="pcframe">
+<div class="pcinner">
+<pre class="resultpre" data-help-role="Ce bloc montre le type d’informations que l’on peut observer après l’exécution correcte de la commande." data-help-title="Exemple de résultat attendu">Name                        Type   TTL   Section   IPAddress
+----                        ----   ---   -------   ---------
+it-connect.fr               A      300   Answer    203.0.113.18
+
+Name                        Type   TTL   Section   NameExchange
+----                        ----   ---   -------   ------------
+it-connect.tech             MX     300   Answer    mail.it-connect.tech</pre>
+</div>
+</div>
+</div>
+<div class="callout spaced-block warning-callout"><strong>Erreur fréquente :</strong> confondre le fait d’avoir Internet avec le fait d’avoir un DNS correct. Les deux ne sont pas toujours liés.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-10">
+<div class="part-header"><h2 class="part-title">Tester la connectivité réseau</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Choisir la bonne commande selon le besoin</h3>
+<div class="section-body">
+<p><strong>Test-Connection</strong> joue un rôle proche du ping classique. <strong>Test-NetConnection</strong> permet en plus de vérifier un port précis et donc un service donné.</p>
+<div class="duo-grid">
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à savoir rapidement si une destination répond sur le réseau." data-help-title="Test simple de connectivité">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Test simple de réponse réseau</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne vérifie si l’adresse IP répond à un test de connectivité simple." data-help-title="Tester si une destination répond"><span class="line-no">1</span><span class="line-text">Test-Connection 1.1.1.1</span></div>
+</div>
+</div>
+</section></section>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à vérifier si un service précis est accessible sur le bon port." data-help-title="Test ciblé sur un port">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Test ciblé sur un service</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne vérifie à la fois la destination et l’accessibilité du port 443, souvent utilisé par HTTPS." data-help-title="Tester l’accès au port 443"><span class="line-no">1</span><span class="line-text">Test-NetConnection -ComputerName google.fr -Port 443</span></div>
+</div>
+</div>
+</section></section>
+</div>
+<div class="table-wrap spaced-block">
+<table>
+<thead><tr><th>Commande</th><th>Ce qu’elle vérifie</th><th>Quand l’utiliser</th></tr></thead>
+<tbody>
+<tr><td>Test-Connection</td><td>Réponse générale d’une machine</td><td>Premier test rapide</td></tr>
+<tr><td>Test-NetConnection</td><td>Accessibilité d’un service sur un port donné</td><td>Diagnostic plus précis</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Exemple concret :</strong> un site Web sécurisé utilise généralement le port <strong>443</strong>. Si ce port n’est pas joignable, le service peut être inaccessible même si la machine existe bien sur le réseau.</p>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-11">
+<div class="part-header"><h2 class="part-title">Vérifier les ports en écoute et préparer l’administration distante</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Commande : Get-NetTCPConnection -State Listen</h3>
+<div class="section-body">
+<p>Un port réseau est un point de communication utilisé par une application ou un service. Quelques repères classiques :</p>
+<ul>
+<li><strong>80</strong> pour HTTP ;</li>
+<li><strong>443</strong> pour HTTPS ;</li>
+<li><strong>3389</strong> pour le bureau à distance (<strong>RDP</strong>).</li>
+</ul>
+<section class="snippet-embed"><section class="code-window theme-shell" data-help-role="Ce bloc sert à repérer les services actifs localement avant de poursuivre le diagnostic réseau." data-help-title="Observation des ports en écoute">
+<div class="window-header">
+<div class="window-controls"><span></span><span></span><span></span></div>
+<div class="window-title">Administrateur : Windows PowerShell</div>
+</div>
+<div class="code-body">
+<div class="terminal-intro">Observer les ports en écoute</div>
+<div class="code-content">
+<div class="line" data-help-role="Cette ligne montre les ports sur lesquels un service attend des connexions entrantes." data-help-title="Afficher les ports ouverts en écoute"><span class="line-no">1</span><span class="line-text">Get-NetTCPConnection -State Listen</span></div>
+</div>
+</div>
+</section></section>
+<div class="resultblock">
+<div class="pcframe">
+<div class="pcinner">
+<pre class="resultpre" data-help-role="Ce bloc montre le type d’informations que l’on peut observer après l’exécution correcte de la commande." data-help-title="Exemple de résultat attendu">LocalAddress   LocalPort   State    OwningProcess
+------------   ---------   -----    -------------
+0.0.0.0        80          Listen   4012
+0.0.0.0        443         Listen   4012
+0.0.0.0        3389        Listen   1264</pre>
+</div>
+</div>
+</div>
+<p>Voir un port en écoute ne garantit pas à lui seul que tout fonctionne parfaitement, mais c’est une information très utile pour le diagnostic.</p>
+<div class="callout spaced-block lesson-callout"><strong>Lien avec l’administration distante :</strong> si le port 3389 n’est pas accessible, une connexion RDP risque d’échouer.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-12">
+<div class="part-header"><h2 class="part-title">Conseils pratiques pour les manipulations en PowerShell</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">Méthode de travail recommandée</h3>
+<div class="section-body">
+<ol>
+<li><strong>Exécuter PowerShell en mode administrateur</strong> si la commande ou la modification l’exige.</li>
+<li><strong>Vérifier les modules disponibles</strong>, car certaines commandes comme <strong>Get-ADComputer</strong> dépendent d’outils additionnels.</li>
+<li><strong>Lire avant de modifier</strong> : observer, analyser, puis seulement configurer.</li>
+<li><strong>Cibler la bonne interface</strong> en vérifiant toujours son nom exact.</li>
+<li><strong>Tester après chaque changement</strong> afin de confirmer immédiatement le résultat.</li>
+</ol>
+<div class="callout spaced-block final-callout"><strong>Méthode à retenir :</strong> un bon diagnostic réseau repose autant sur l’ordre des vérifications que sur la commande elle-même.</div>
+</div>
+</section>
+</div>
+</section>
+<section class="part" id="partie-13">
+<div class="part-header"><h2 class="part-title">À retenir, questions de compréhension et bilan</h2></div>
+<div class="part-body">
+<section class="section-block line-section">
+<h3 class="section-title">À retenir absolument</h3>
+<div class="section-body">
+<ul>
+<li>Une carte réseau permet à l’ordinateur de communiquer sur le réseau.</li>
+<li>L’adresse IP identifie la machine, et le masque définit le réseau auquel elle appartient.</li>
+<li>La passerelle permet d’atteindre d’autres réseaux.</li>
+<li>Le DNS traduit les noms de domaine en adresses IP.</li>
+<li>PowerShell permet d’afficher, filtrer, tester et modifier des paramètres réseau.</li>
+<li><strong>Get-NetAdapter</strong> permet d’observer les interfaces réseau.</li>
+<li><strong>Where-Object</strong> permet de filtrer les résultats.</li>
+<li><strong>Rename-NetAdapter</strong> permet de renommer une interface pour mieux l’identifier.</li>
+<li><strong>Test-Connection</strong> et <strong>Test-NetConnection</strong> aident à diagnostiquer la connectivité.</li>
+<li><strong>Resolve-DnsName</strong> permet d’analyser la résolution DNS.</li>
+<li><strong>Get-NetTCPConnection -State Listen</strong> aide à repérer les ports en écoute.</li>
+</ul>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Questions de compréhension</h3>
+<div class="section-body">
+<ol>
+<li>À quoi sert une carte réseau dans un ordinateur ?</li>
+<li>Quelle est la différence entre une adresse IP et une passerelle par défaut ?</li>
+<li>Pourquoi le DNS est-il important dans un réseau ?</li>
+<li>Que permet de faire la commande <strong>Get-NetAdapter</strong> ?</li>
+<li>Pourquoi utilise-t-on <strong>Where-Object</strong> avec <strong>Get-NetAdapter</strong> ?</li>
+<li>Dans quel cas la commande <strong>Test-NetConnection</strong> est-elle plus utile que <strong>Test-Connection</strong> ?</li>
+<li>Quel est l’intérêt de renommer une interface réseau ?</li>
+<li>Pourquoi faut-il être prudent avant de modifier la configuration DNS ?</li>
+</ol>
+</div>
+</section>
+<section class="section-block line-section">
+<h3 class="section-title">Petit bilan</h3>
+<div class="section-body">
+<p>Dans cette leçon, vous avez revu les bases indispensables du réseau pour comprendre ce que PowerShell affiche et ce qu’il permet de faire. Vous avez également découvert plusieurs commandes utiles pour lire l’état du réseau, filtrer les interfaces actives, tester la connectivité et préparer des manipulations plus avancées.</p>
+<p>Ces notions sont importantes parce qu’un bon script d’administration ne repose pas seulement sur la syntaxe. Il repose aussi sur une lecture correcte de l’environnement réseau et sur une méthode rigoureuse de diagnostic et de vérification.</p>
+</div>
+</section>
+</div>
+</section><section class="card qcm-card" id="qcm-final">
+<h2>QCM final de validation</h2>
+<p class="qcm-access-note">Utilise la touche Tab pour parcourir les choix puis valide avec le bouton final.</p>
+<p class="qcm-intro">Réponds aux 10 questions ci-dessous, puis valide l’ensemble avec le bouton final. La réussite est obtenue à partir de <strong>6 bonnes réponses sur 10</strong>.</p>
+<div id="qcmFinal">
+<div class="qcm-form">
+<article class="qcm-question" data-correct="b" data-hint="Relis la partie sur la carte réseau et l’observation des interfaces.">
+<h3 class="qcm-question-title">Question 1 — Quel est le rôle principal de la commande Get-NetAdapter ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q1-a">
+<input id="q1-a" name="q1" type="radio" value="a"/>
+<span>Modifier directement l’adresse IP d’une machine.</span>
+</label><label class="qcm-option" for="q1-b">
+<input id="q1-b" name="q1" type="radio" value="b"/>
+<span>Afficher la liste des interfaces réseau détectées.</span>
+</label><label class="qcm-option" for="q1-c">
+<input id="q1-c" name="q1" type="radio" value="c"/>
+<span>Créer un nouvel utilisateur Active Directory.</span>
+</label><label class="qcm-option" for="q1-d">
+<input id="q1-d" name="q1" type="radio" value="d"/>
+<span>Supprimer un port réseau.</span>
+</label>
+</div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis la partie sur l’adresse IP, le masque et la passerelle.">
+<h3 class="qcm-question-title">Question 2 — Quel trio faut-il vérifier en priorité lors d’un diagnostic réseau de base ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q2-a">
+<input id="q2-a" name="q2" type="radio" value="a"/>
+<span>Adresse MAC, nom du PC, antivirus.</span>
+</label><label class="qcm-option" for="q2-b">
+<input id="q2-b" name="q2" type="radio" value="b"/>
+<span>Adresse IP, masque, passerelle.</span>
+</label><label class="qcm-option" for="q2-c">
+<input id="q2-c" name="q2" type="radio" value="c"/>
+<span>Nom d’utilisateur, mot de passe, domaine.</span>
+</label><label class="qcm-option" for="q2-d">
+<input id="q2-d" name="q2" type="radio" value="d"/>
+<span>DHCP, câble vidéo, navigateur.</span>
+</label>
+</div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis la section sur le rôle du DNS.">
+<h3 class="qcm-question-title">Question 3 — Pourquoi le DNS est-il important dans un réseau ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q3-a">
+<input id="q3-a" name="q3" type="radio" value="a"/>
+<span>Parce qu’il remplace la carte réseau.</span>
+</label><label class="qcm-option" for="q3-b">
+<input id="q3-b" name="q3" type="radio" value="b"/>
+<span>Parce qu’il traduit les noms en adresses IP.</span>
+</label><label class="qcm-option" for="q3-c">
+<input id="q3-c" name="q3" type="radio" value="c"/>
+<span>Parce qu’il ouvre les ports TCP.</span>
+</label><label class="qcm-option" for="q3-d">
+<input id="q3-d" name="q3" type="radio" value="d"/>
+<span>Parce qu’il change automatiquement le masque réseau.</span>
+</label>
+</div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis la partie sur le filtrage PowerShell.">
+<h3 class="qcm-question-title">Question 4 — Pourquoi utilise-t-on Where-Object avec Get-NetAdapter dans cette leçon ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q4-a">
+<input id="q4-a" name="q4" type="radio" value="a"/>
+<span>Pour renommer toutes les interfaces en même temps.</span>
+</label><label class="qcm-option" for="q4-b">
+<input id="q4-b" name="q4" type="radio" value="b"/>
+<span>Pour filtrer et ne garder que les interfaces actives.</span>
+</label><label class="qcm-option" for="q4-c">
+<input id="q4-c" name="q4" type="radio" value="c"/>
+<span>Pour installer les modules manquants.</span>
+</label><label class="qcm-option" for="q4-d">
+<input id="q4-d" name="q4" type="radio" value="d"/>
+<span>Pour tester le port 443.</span>
+</label>
+</div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis la section sur le renommage d’une interface.">
+<h3 class="qcm-question-title">Question 5 — Quel est l’intérêt principal de Rename-NetAdapter ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q5-a">
+<input id="q5-a" name="q5" type="radio" value="a"/>
+<span>Supprimer une interface inutile.</span>
+</label><label class="qcm-option" for="q5-b">
+<input id="q5-b" name="q5" type="radio" value="b"/>
+<span>Remplacer un nom technique par un nom plus significatif.</span>
+</label><label class="qcm-option" for="q5-c">
+<input id="q5-c" name="q5" type="radio" value="c"/>
+<span>Changer la passerelle par défaut.</span>
+</label><label class="qcm-option" for="q5-d">
+<input id="q5-d" name="q5" type="radio" value="d"/>
+<span>Afficher les ports en écoute.</span>
+</label>
+</div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis la comparaison entre Test-Connection et Test-NetConnection.">
+<h3 class="qcm-question-title">Question 6 — Dans quel cas Test-NetConnection est-il plus utile que Test-Connection ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q6-a">
+<input id="q6-a" name="q6" type="radio" value="a"/>
+<span>Quand on veut seulement vérifier si PowerShell est ouvert.</span>
+</label><label class="qcm-option" for="q6-b">
+<input id="q6-b" name="q6" type="radio" value="b"/>
+<span>Quand on veut tester un service précis sur un port donné.</span>
+</label><label class="qcm-option" for="q6-c">
+<input id="q6-c" name="q6" type="radio" value="c"/>
+<span>Quand on veut filtrer des objets avec le pipeline.</span>
+</label><label class="qcm-option" for="q6-d">
+<input id="q6-d" name="q6" type="radio" value="d"/>
+<span>Quand on veut obtenir les ordinateurs d’Active Directory.</span>
+</label>
+</div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis la section sur les types d’enregistrements DNS.">
+<h3 class="qcm-question-title">Question 7 — Que permet de demander Resolve-DnsName -Type MX ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q7-a">
+<input id="q7-a" name="q7" type="radio" value="a"/>
+<span>Le masque de sous-réseau du domaine.</span>
+</label><label class="qcm-option" for="q7-b">
+<input id="q7-b" name="q7" type="radio" value="b"/>
+<span>Les serveurs de messagerie d’un domaine.</span>
+</label><label class="qcm-option" for="q7-c">
+<input id="q7-c" name="q7" type="radio" value="c"/>
+<span>La vitesse de la carte réseau.</span>
+</label><label class="qcm-option" for="q7-d">
+<input id="q7-d" name="q7" type="radio" value="d"/>
+<span>Le nom de l’interface active.</span>
+</label>
+</div>
+</article><article class="qcm-question" data-correct="c" data-hint="Relis la partie sur les ports et le bureau à distance.">
+<h3 class="qcm-question-title">Question 8 — Quel port est généralement associé au bureau à distance (RDP) ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q8-a">
+<input id="q8-a" name="q8" type="radio" value="a"/>
+<span>80</span>
+</label><label class="qcm-option" for="q8-b">
+<input id="q8-b" name="q8" type="radio" value="b"/>
+<span>110</span>
+</label><label class="qcm-option" for="q8-c">
+<input id="q8-c" name="q8" type="radio" value="c"/>
+<span>3389</span>
+</label><label class="qcm-option" for="q8-d">
+<input id="q8-d" name="q8" type="radio" value="d"/>
+<span>8080</span>
+</label>
+</div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis les remarques de prudence sur les commandes de configuration.">
+<h3 class="qcm-question-title">Question 9 — Pourquoi faut-il vérifier le nom exact de l’interface avant une modification DNS ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q9-a">
+<input id="q9-a" name="q9" type="radio" value="a"/>
+<span>Parce que le DNS ne fonctionne qu’avec le Wi‑Fi.</span>
+</label><label class="qcm-option" for="q9-b">
+<input id="q9-b" name="q9" type="radio" value="b"/>
+<span>Parce qu’une erreur de ciblage peut modifier la mauvaise interface.</span>
+</label><label class="qcm-option" for="q9-c">
+<input id="q9-c" name="q9" type="radio" value="c"/>
+<span>Parce que le DNS doit toujours être changé sur toutes les interfaces.</span>
+</label><label class="qcm-option" for="q9-d">
+<input id="q9-d" name="q9" type="radio" value="d"/>
+<span>Parce que cela active automatiquement Active Directory.</span>
+</label>
+</div>
+</article><article class="qcm-question" data-correct="b" data-hint="Relis les conseils pratiques de la fin de la leçon.">
+<h3 class="qcm-question-title">Question 10 — Quel bon réflexe est recommandé avant de modifier une configuration réseau ?</h3>
+<div class="qcm-options">
+<label class="qcm-option" for="q10-a">
+<input id="q10-a" name="q10" type="radio" value="a"/>
+<span>Fermer PowerShell puis redémarrer le navigateur.</span>
+</label><label class="qcm-option" for="q10-b">
+<input id="q10-b" name="q10" type="radio" value="b"/>
+<span>Noter la configuration actuelle et tester après le changement.</span>
+</label><label class="qcm-option" for="q10-c">
+<input id="q10-c" name="q10" type="radio" value="c"/>
+<span>Changer d’abord le port RDP.</span>
+</label><label class="qcm-option" for="q10-d">
+<input id="q10-d" name="q10" type="radio" value="d"/>
+<span>Désactiver toutes les autres interfaces.</span>
+</label>
+</div>
+</article>
+</div>
+<div class="qcm-actions">
+<button class="qcm-submit" type="button">Valider le QCM</button>
+</div>
+</div>
+</section>
+<div aria-hidden="true" class="qcm-overlay" id="qcmOverlay">
+<div aria-labelledby="qcmModalTitle" aria-modal="true" class="qcm-modal failure" role="dialog">
+<div class="qcm-modal-label">Validation à reprendre</div>
+<h3 class="qcm-modal-title" id="qcmModalTitle">Résultat du QCM</h3>
+<p class="qcm-modal-text">Le message de résultat apparaîtra ici.</p>
+<div class="qcm-modal-hints" hidden="">
+<h4 class="qcm-modal-hints-title">Pistes de relecture</h4>
+<ul class="qcm-hints"></ul>
+</div>
+<div class="qcm-modal-actions">
+<button class="qcm-retry" type="button">Reprendre</button>
+<button class="qcm-close" type="button">Fermer</button>
+</div>
+</div>
+</div>
+<footer class="course-footer">
+<div class="course-footer-left">Auteur : © <a class="footer-author-link" href="droits.html">Anis Ghaieb</a> — Tous droits réservés</div>
+<div class="course-footer-right">2026</div>
+</footer>
+</main>
+<script src="assets/script.js"></script>
+</body>
+</html>
